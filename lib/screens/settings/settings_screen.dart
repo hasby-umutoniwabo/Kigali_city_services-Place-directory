@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../providers/auth_provider.dart' as ap;
 import '../../utils/theme.dart';
+import '../auth/login_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -40,8 +41,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         color: kGold.withOpacity(0.2),
                         shape: BoxShape.circle,
                       ),
-                      child:
-                          const Icon(Icons.person, color: kGold, size: 30),
+                      child: const Icon(Icons.person, color: kGold, size: 30),
                     ),
                     const SizedBox(width: 16),
                     Expanded(
@@ -49,9 +49,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            user?.displayName ??
-                                fbUser?.displayName ??
-                                'User',
+                            user?.displayName ?? fbUser?.displayName ?? 'User',
                             style: const TextStyle(
                                 color: kTextLight,
                                 fontWeight: FontWeight.bold,
@@ -101,16 +99,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 title: 'Push Notifications',
                 subtitle: 'Receive app notifications',
                 value: _notificationsEnabled,
-                onChanged: (v) =>
-                    setState(() => _notificationsEnabled = v),
+                onChanged: (v) => setState(() => _notificationsEnabled = v),
               ),
               _ToggleTile(
                 icon: Icons.location_on_outlined,
                 title: 'Location Notifications',
                 subtitle: 'Get notified about nearby services',
                 value: _locationNotifications,
-                onChanged: (v) =>
-                    setState(() => _locationNotifications = v),
+                onChanged: (v) => setState(() => _locationNotifications = v),
               ),
               const SizedBox(height: 24),
               const _SectionHeader('Account'),
@@ -137,14 +133,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         TextButton(
                           onPressed: () => Navigator.pop(context, true),
                           child: const Text('Sign Out',
-                              style:
-                                  TextStyle(color: Colors.redAccent)),
+                              style: TextStyle(color: Colors.redAccent)),
                         ),
                       ],
                     ),
                   );
                   if (confirm == true && mounted) {
                     await auth.signOut();
+                    if (mounted) {
+                      Navigator.pushAndRemoveUntil(
+                        context,
+                        MaterialPageRoute(builder: (_) => const LoginScreen()),
+                        (route) => false,
+                      );
+                    }
                   }
                 },
               ),
@@ -204,11 +206,9 @@ class _ToggleTile extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(title,
-                    style: const TextStyle(
-                        color: kTextLight, fontSize: 15)),
+                    style: const TextStyle(color: kTextLight, fontSize: 15)),
                 Text(subtitle,
-                    style: const TextStyle(
-                        color: kTextMuted, fontSize: 12)),
+                    style: const TextStyle(color: kTextMuted, fontSize: 12)),
               ],
             ),
           ),
@@ -242,8 +242,7 @@ class _ActionTile extends StatelessWidget {
       onTap: onTap,
       child: Container(
         margin: const EdgeInsets.only(bottom: 8),
-        padding: const EdgeInsets.symmetric(
-            horizontal: 16, vertical: 16),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
         decoration: BoxDecoration(
           color: kCardBg,
           borderRadius: BorderRadius.circular(12),

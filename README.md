@@ -21,19 +21,20 @@ A Flutter mobile application that helps Kigali residents discover and navigate p
 - Navigation: url_launcher to Google Maps
 
 ## Architecture
-
+```
 lib/
-├── models/          # Data classes (UserModel, ListingModel)
-├── services/        # Firebase logic (AuthService, ListingService)
-├── providers/       # State management (AuthProvider, ListingProvider)
-├── screens/         # UI screens
-│   ├── auth/        # Login, Signup, VerifyEmail
-│   ├── directory/   # Main listing browse screen
-│   ├── listings/    # Detail, Form, My Listings
-│   ├── map/         # Full map view
-│   └── settings/    # User profile and settings
-├── widgets/         # Reusable UI components
-└── utils/           # Theme and constants
+├── models/
+├── services/
+├── providers/
+├── screens/
+│   ├── auth/
+│   ├── directory/
+│   ├── listings/
+│   ├── map/
+│   └── settings/
+├── widgets/
+└── utils/
+```
 
 ## Firestore Database Structure
 
